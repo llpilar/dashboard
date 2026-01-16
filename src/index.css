@@ -1,0 +1,951 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ===== THEME 1: Cyber Neon (Dark) ===== */
+  :root,
+  [data-theme="cyber-neon"] {
+    --background: 240 15% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 15% 8%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 15% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 150 100% 50%;
+    --primary-foreground: 240 15% 4%;
+    --secondary: 185 100% 50%;
+    --secondary-foreground: 240 15% 4%;
+    --muted: 240 10% 15%;
+    --muted-foreground: 240 5% 55%;
+    --accent: 185 100% 50%;
+    --accent-foreground: 240 15% 4%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 10% 18%;
+    --input: 240 10% 12%;
+    --ring: 150 100% 50%;
+    --radius: 0.75rem;
+    
+    --chart-1: 150 100% 50%;
+    --chart-2: 185 100% 50%;
+    --chart-3: 270 100% 65%;
+    --chart-4: 45 100% 55%;
+    --chart-5: 320 100% 60%;
+    
+    --neon-cyan: 185 100% 50%;
+    --neon-cyan-light: 185 100% 65%;
+    --neon-purple: 270 100% 65%;
+    --neon-purple-light: 270 100% 75%;
+    --neon-pink: 320 100% 60%;
+    --neon-pink-light: 320 100% 70%;
+    --neon-green: 150 100% 50%;
+    --neon-green-light: 150 100% 65%;
+    --neon-orange: 45 100% 55%;
+    --neon-orange-light: 45 100% 65%;
+    --neon-blue: 210 100% 60%;
+    --neon-blue-light: 210 100% 70%;
+    
+    --status-success: 150 100% 50%;
+    --status-warning: 45 100% 55%;
+    --status-error: 0 72% 51%;
+    --status-info: 185 100% 50%;
+    
+    --surface-elevated: 240 15% 10%;
+    --surface-overlay: 240 15% 3%;
+    
+    --sidebar: 240 15% 6%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 150 100% 50%;
+    --sidebar-primary-foreground: 240 15% 4%;
+    --sidebar-accent: 185 100% 50%;
+    --sidebar-accent-foreground: 240 15% 4%;
+    --sidebar-border: 240 10% 18%;
+    --sidebar-ring: 150 100% 50%;
+  }
+
+  /* ===== THEME 2: Clean Blue (Light Mode) ===== */
+  [data-theme="clean-blue"] {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 13%;
+    --primary: 204 96% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 204 64% 96%;
+    --secondary-foreground: 0 0% 34%;
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 47%;
+    --accent: 0 0% 89%;
+    --accent-foreground: 205 96% 29%;
+    --destructive: 357 68% 53%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 89%;
+    --input: 0 0% 89%;
+    --ring: 204 96% 42%;
+    --radius: 0.5rem;
+    
+    --chart-1: 204 96% 42%;
+    --chart-2: 204 64% 70%;
+    --chart-3: 150 70% 45%;
+    --chart-4: 45 90% 50%;
+    --chart-5: 320 70% 55%;
+    
+    --neon-cyan: 204 96% 42%;
+    --neon-cyan-light: 204 96% 55%;
+    --neon-purple: 270 70% 55%;
+    --neon-purple-light: 270 70% 65%;
+    --neon-pink: 320 70% 55%;
+    --neon-pink-light: 320 70% 65%;
+    --neon-green: 150 70% 45%;
+    --neon-green-light: 150 70% 55%;
+    --neon-orange: 45 90% 50%;
+    --neon-orange-light: 45 90% 60%;
+    --neon-blue: 204 96% 42%;
+    --neon-blue-light: 204 96% 55%;
+    
+    --status-success: 150 70% 45%;
+    --status-warning: 45 90% 50%;
+    --status-error: 357 68% 53%;
+    --status-info: 204 96% 42%;
+    
+    --surface-elevated: 0 0% 100%;
+    --surface-overlay: 0 0% 97%;
+    
+    --sidebar: 0 0% 98%;
+    --sidebar-foreground: 0 0% 13%;
+    --sidebar-primary: 204 96% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 204 64% 96%;
+    --sidebar-accent-foreground: 205 96% 29%;
+    --sidebar-border: 0 0% 89%;
+    --sidebar-ring: 204 96% 42%;
+  }
+
+  /* ===== Clean Blue Dark Mode ===== */
+  .dark [data-theme="clean-blue"],
+  [data-theme="clean-blue"].dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 204 90% 44%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 17%;
+    --secondary-foreground: 0 0% 64%;
+    --muted: 0 0% 23%;
+    --muted-foreground: 0 0% 54%;
+    --accent: 0 0% 29%;
+    --accent-foreground: 0 0% 89%;
+    --destructive: 6 63% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 29%;
+    --input: 0 0% 29%;
+    --ring: 204 90% 44%;
+    
+    --chart-1: 204 90% 44%;
+    --chart-2: 204 70% 60%;
+    --chart-3: 150 70% 50%;
+    --chart-4: 45 90% 55%;
+    --chart-5: 320 70% 60%;
+    
+    --neon-cyan: 204 90% 44%;
+    --neon-cyan-light: 204 90% 55%;
+    --neon-purple: 270 70% 60%;
+    --neon-purple-light: 270 70% 70%;
+    --neon-pink: 320 70% 60%;
+    --neon-pink-light: 320 70% 70%;
+    --neon-green: 150 70% 50%;
+    --neon-green-light: 150 70% 60%;
+    --neon-orange: 45 90% 55%;
+    --neon-orange-light: 45 90% 65%;
+    --neon-blue: 204 90% 44%;
+    --neon-blue-light: 204 90% 55%;
+    
+    --status-success: 150 70% 50%;
+    --status-warning: 45 90% 55%;
+    --status-error: 6 63% 46%;
+    --status-info: 204 90% 44%;
+    
+    --surface-elevated: 0 0% 12%;
+    --surface-overlay: 0 0% 5%;
+    
+    --sidebar: 0 0% 8%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 204 90% 44%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 17%;
+    --sidebar-accent-foreground: 0 0% 89%;
+    --sidebar-border: 0 0% 29%;
+    --sidebar-ring: 204 90% 44%;
+  }
+
+  /* ===== THEME 3: Royal Blue (Light Mode) ===== */
+  [data-theme="royal-blue"] {
+    --background: 0 0% 96%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 96%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 240 100% 37%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 93%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 34 100% 78%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 7 100% 67%;
+    --destructive-foreground: 0 0% 0%;
+    --border: 0 0% 90%;
+    --input: 0 0% 83%;
+    --ring: 240 100% 37%;
+    --radius: 0.5rem;
+    
+    --chart-1: 271 78% 87%;
+    --chart-2: 180 40% 37%;
+    --chart-3: 201 44% 71%;
+    --chart-4: 7 100% 67%;
+    --chart-5: 328 62% 24%;
+    
+    --neon-cyan: 201 44% 71%;
+    --neon-cyan-light: 201 44% 80%;
+    --neon-purple: 271 78% 87%;
+    --neon-purple-light: 271 78% 92%;
+    --neon-pink: 328 62% 44%;
+    --neon-pink-light: 328 62% 55%;
+    --neon-green: 180 40% 37%;
+    --neon-green-light: 180 40% 47%;
+    --neon-orange: 34 100% 78%;
+    --neon-orange-light: 34 100% 85%;
+    --neon-blue: 240 100% 37%;
+    --neon-blue-light: 240 100% 50%;
+    
+    --status-success: 180 40% 37%;
+    --status-warning: 34 100% 78%;
+    --status-error: 7 100% 67%;
+    --status-info: 240 100% 37%;
+    
+    --surface-elevated: 0 0% 100%;
+    --surface-overlay: 0 0% 94%;
+    
+    --sidebar: 0 0% 98%;
+    --sidebar-foreground: 0 0% 0%;
+    --sidebar-primary: 240 100% 37%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 34 100% 78%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 240 100% 37%;
+  }
+
+  /* ===== Royal Blue Dark Mode ===== */
+  .dark [data-theme="royal-blue"],
+  [data-theme="royal-blue"].dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 240 100% 37%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 17%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 17%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 34 100% 78%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 7 100% 67%;
+    --destructive-foreground: 0 0% 0%;
+    --border: 0 0% 25%;
+    --input: 0 0% 32%;
+    --ring: 240 100% 37%;
+    
+    --chart-1: 271 78% 87%;
+    --chart-2: 180 40% 37%;
+    --chart-3: 201 44% 71%;
+    --chart-4: 7 100% 67%;
+    --chart-5: 328 62% 24%;
+    
+    --neon-cyan: 201 44% 71%;
+    --neon-cyan-light: 201 44% 80%;
+    --neon-purple: 271 78% 87%;
+    --neon-purple-light: 271 78% 92%;
+    --neon-pink: 328 62% 44%;
+    --neon-pink-light: 328 62% 55%;
+    --neon-green: 180 40% 37%;
+    --neon-green-light: 180 40% 47%;
+    --neon-orange: 34 100% 78%;
+    --neon-orange-light: 34 100% 85%;
+    --neon-blue: 240 100% 50%;
+    --neon-blue-light: 240 100% 60%;
+    
+    --status-success: 180 40% 37%;
+    --status-warning: 34 100% 78%;
+    --status-error: 7 100% 67%;
+    --status-info: 240 100% 50%;
+    
+    --surface-elevated: 0 0% 12%;
+    --surface-overlay: 0 0% 5%;
+    
+    --sidebar: 0 0% 8%;
+    --sidebar-foreground: 0 0% 96%;
+    --sidebar-primary: 240 100% 37%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 34 100% 78%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 0 0% 25%;
+    --sidebar-ring: 240 100% 37%;
+  }
+
+  /* ===== THEME 4: Netflix Red (Light Mode) ===== */
+  [data-theme="netflix-red"] {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 210 20% 98%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 357 91% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 13% 34%;
+    --muted: 210 20% 98%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 48 100% 96%;
+    --accent-foreground: 26 82% 31%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 14% 91%;
+    --input: 220 14% 91%;
+    --ring: 357 91% 46%;
+    --radius: 0.25rem;
+    
+    --chart-1: 357 91% 46%;
+    --chart-2: 0 84% 60%;
+    --chart-3: 48 100% 60%;
+    --chart-4: 220 14% 50%;
+    --chart-5: 160 60% 45%;
+    
+    --neon-cyan: 180 60% 45%;
+    --neon-cyan-light: 180 60% 55%;
+    --neon-purple: 270 60% 55%;
+    --neon-purple-light: 270 60% 65%;
+    --neon-pink: 357 91% 46%;
+    --neon-pink-light: 357 91% 56%;
+    --neon-green: 160 60% 45%;
+    --neon-green-light: 160 60% 55%;
+    --neon-orange: 48 100% 60%;
+    --neon-orange-light: 48 100% 70%;
+    --neon-blue: 220 70% 50%;
+    --neon-blue-light: 220 70% 60%;
+    
+    --status-success: 160 60% 45%;
+    --status-warning: 48 100% 60%;
+    --status-error: 357 91% 46%;
+    --status-info: 220 70% 50%;
+    
+    --surface-elevated: 0 0% 100%;
+    --surface-overlay: 210 20% 96%;
+    
+    --sidebar: 210 20% 98%;
+    --sidebar-foreground: 0 0% 9%;
+    --sidebar-primary: 357 91% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 48 100% 96%;
+    --sidebar-accent-foreground: 26 82% 31%;
+    --sidebar-border: 220 14% 91%;
+    --sidebar-ring: 357 91% 46%;
+  }
+
+  /* ===== Netflix Red Dark Mode ===== */
+  .dark [data-theme="netflix-red"],
+  [data-theme="netflix-red"].dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 357 91% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 17%;
+    --secondary-foreground: 0 0% 64%;
+    --muted: 0 0% 17%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 357 91% 46%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 357 91% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 25%;
+    --input: 0 0% 25%;
+    --ring: 357 91% 46%;
+    
+    --chart-1: 357 91% 46%;
+    --chart-2: 357 91% 56%;
+    --chart-3: 48 100% 60%;
+    --chart-4: 0 0% 64%;
+    --chart-5: 160 60% 50%;
+    
+    --neon-cyan: 180 60% 50%;
+    --neon-cyan-light: 180 60% 60%;
+    --neon-purple: 270 60% 60%;
+    --neon-purple-light: 270 60% 70%;
+    --neon-pink: 357 91% 46%;
+    --neon-pink-light: 357 91% 56%;
+    --neon-green: 160 60% 50%;
+    --neon-green-light: 160 60% 60%;
+    --neon-orange: 48 100% 60%;
+    --neon-orange-light: 48 100% 70%;
+    --neon-blue: 220 70% 55%;
+    --neon-blue-light: 220 70% 65%;
+    
+    --status-success: 160 60% 50%;
+    --status-warning: 48 100% 60%;
+    --status-error: 357 91% 46%;
+    --status-info: 357 91% 56%;
+    
+    --surface-elevated: 0 0% 12%;
+    --surface-overlay: 0 0% 5%;
+    
+    --sidebar: 0 0% 8%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 357 91% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 357 91% 46%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 25%;
+    --sidebar-ring: 357 91% 46%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply text-foreground;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* Theme backgrounds */
+  :root body,
+  [data-theme="cyber-neon"] body {
+    background: linear-gradient(145deg, hsl(240, 15%, 4%) 0%, hsl(240, 20%, 6%) 50%, hsl(240, 15%, 8%) 100%);
+  }
+
+  [data-theme="clean-blue"] body {
+    background: hsl(0, 0%, 100%);
+  }
+
+  .dark [data-theme="clean-blue"] body,
+  [data-theme="clean-blue"].dark body {
+    background: hsl(0, 0%, 0%);
+  }
+
+  [data-theme="royal-blue"] body {
+    background: hsl(0, 0%, 96%);
+  }
+
+  .dark [data-theme="royal-blue"] body,
+  [data-theme="royal-blue"].dark body {
+    background: hsl(0, 0%, 0%);
+  }
+
+  [data-theme="netflix-red"] body {
+    background: hsl(0, 0%, 100%);
+  }
+
+  .dark [data-theme="netflix-red"] body,
+  [data-theme="netflix-red"].dark body {
+    background: hsl(0, 0%, 0%);
+  }
+}
+
+@layer components {
+  /* Standardized Card System */
+  .standard-card {
+    @apply p-6 rounded-2xl bg-black/80 border-2 backdrop-blur-xl 
+           transition-all duration-300 overflow-hidden relative;
+  }
+  
+  .standard-card-hover {
+    @apply hover:scale-[1.02] cursor-pointer;
+  }
+  
+  .standard-card-cyan {
+    @apply border-cyan-500/30 shadow-2xl shadow-cyan-500/10;
+  }
+  
+  .standard-card-purple {
+    @apply border-purple-500/30 shadow-2xl shadow-purple-500/10;
+  }
+  
+  .standard-card-green {
+    @apply border-green-500/30 shadow-2xl shadow-green-500/10;
+  }
+  
+  .standard-card-orange {
+    @apply border-orange-500/30 shadow-2xl shadow-orange-500/10;
+  }
+  
+  /* Glass Cards */
+  .glass-card {
+    @apply bg-zinc-900/50 backdrop-blur-xl border border-zinc-800 
+           rounded-xl shadow-xl
+           transition-all duration-300 ease-in-out
+           hover:shadow-2xl hover:border-primary/30;
+  }
+  
+  .glass-card-active {
+    @apply bg-zinc-900/70 backdrop-blur-xl border border-primary/40
+           rounded-xl shadow-xl
+           shadow-primary/20;
+  }
+  
+  .metric-card {
+    @apply glass-card p-6
+           hover:scale-[1.02] hover:bg-zinc-900/60;
+  }
+  
+  /* Gradients for text */
+  .gradient-text-cyan {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400;
+  }
+  
+  .gradient-text-purple {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400;
+  }
+  
+  .gradient-text-green {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-400;
+  }
+  
+  .gradient-text-orange {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-400;
+  }
+  
+  /* Icon containers */
+  .icon-container {
+    @apply p-3 rounded-xl border;
+  }
+  
+  .icon-container-cyan {
+    @apply bg-cyan-500/10 border-cyan-500/20;
+  }
+  
+  .icon-container-purple {
+    @apply bg-purple-500/10 border-purple-500/20;
+  }
+  
+  .icon-container-green {
+    @apply bg-green-500/10 border-green-500/20;
+  }
+  
+  .icon-container-orange {
+    @apply bg-orange-500/10 border-orange-500/20;
+  }
+  
+  .neon-ring {
+    @apply ring-2 ring-primary/50 ring-offset-2 ring-offset-black;
+  }
+  
+  .loading-pulse {
+    @apply opacity-50 blur-sm animate-pulse;
+  }
+
+  /* Liquid Glass theme specific cards - Apple Style */
+  [data-theme="liquid-glass"] .glass-card,
+  [data-theme="liquid-glass"] .standard-card {
+    position: relative;
+    @apply rounded-[2rem] overflow-hidden;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 
+      inset 1px 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 0 8px rgba(255, 255, 255, 0.3),
+      0 8px 32px rgba(0, 0, 0, 0.25),
+      0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  [data-theme="liquid-glass"] .glass-card:hover,
+  [data-theme="liquid-glass"] .standard-card:hover {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 
+      inset 1px 1px 0 rgba(255, 255, 255, 0.6),
+      inset 0 0 12px rgba(255, 255, 255, 0.35),
+      0 12px 40px rgba(0, 0, 0, 0.3),
+      0 0 0 1px rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  [data-theme="liquid-glass"] .metric-card {
+    position: relative;
+    @apply rounded-[1.5rem] overflow-hidden;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 
+      inset 1px 1px 0 rgba(255, 255, 255, 0.4),
+      inset 0 0 6px rgba(255, 255, 255, 0.2),
+      0 6px 24px rgba(0, 0, 0, 0.2);
+  }
+
+  [data-theme="liquid-glass"] .standard-card-cyan,
+  [data-theme="liquid-glass"] .standard-card-purple,
+  [data-theme="liquid-glass"] .standard-card-green,
+  [data-theme="liquid-glass"] .standard-card-orange {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    box-shadow: 
+      inset 1px 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 0 8px rgba(255, 255, 255, 0.3),
+      0 8px 32px rgba(0, 0, 0, 0.25) !important;
+  }
+
+  /* Liquid Glass buttons */
+  [data-theme="liquid-glass"] button:not(.btn-ghost),
+  [data-theme="liquid-glass"] .btn {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 
+      inset 1px 1px 0 rgba(255, 255, 255, 0.3),
+      0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  [data-theme="liquid-glass"] button:not(.btn-ghost):hover,
+  [data-theme="liquid-glass"] .btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  /* Liquid Glass inputs */
+  [data-theme="liquid-glass"] input,
+  [data-theme="liquid-glass"] select,
+  [data-theme="liquid-glass"] textarea {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  [data-theme="liquid-glass"] input:focus,
+  [data-theme="liquid-glass"] select:focus,
+  [data-theme="liquid-glass"] textarea:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+  }
+
+  /* Liquid Glass sidebar */
+  [data-theme="liquid-glass"] aside,
+  [data-theme="liquid-glass"] nav {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  /* Liquid Glass scrollbar */
+  [data-theme="liquid-glass"] ::-webkit-scrollbar-track {
+    @apply bg-neutral-900;
+  }
+  
+  [data-theme="liquid-glass"] ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-700 hover:bg-neutral-600;
+  }
+
+  /* Twitter Blue theme specific cards - Light Mode */
+  [data-theme="twitter-blue"] .glass-card,
+  [data-theme="twitter-blue"] .standard-card {
+    @apply rounded-2xl;
+    background: hsl(180, 7%, 97%);
+    border: 1px solid hsl(200, 32%, 91%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  [data-theme="twitter-blue"] .glass-card:hover,
+  [data-theme="twitter-blue"] .standard-card:hover {
+    background: hsl(195, 23%, 97%);
+    border-color: hsl(203, 89%, 53%, 0.3);
+  }
+
+  [data-theme="twitter-blue"] .metric-card {
+    @apply rounded-xl;
+    background: hsl(180, 7%, 97%);
+    border: 1px solid hsl(200, 32%, 91%);
+  }
+
+  [data-theme="twitter-blue"] .standard-card-cyan,
+  [data-theme="twitter-blue"] .standard-card-purple,
+  [data-theme="twitter-blue"] .standard-card-green,
+  [data-theme="twitter-blue"] .standard-card-orange {
+    background: hsl(180, 7%, 97%);
+    border: 1px solid hsl(203, 89%, 53%, 0.2) !important;
+    box-shadow: 0 0 20px hsl(203, 89%, 53%, 0.1) !important;
+  }
+
+  /* Twitter Blue theme specific cards - Dark Mode */
+  .dark [data-theme="twitter-blue"] .glass-card,
+  .dark [data-theme="twitter-blue"] .standard-card,
+  [data-theme="twitter-blue"].dark .glass-card,
+  [data-theme="twitter-blue"].dark .standard-card {
+    background: hsl(225, 11%, 10%);
+    border: 1px solid hsl(210, 4%, 15%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  .dark [data-theme="twitter-blue"] .glass-card:hover,
+  .dark [data-theme="twitter-blue"] .standard-card:hover,
+  [data-theme="twitter-blue"].dark .glass-card:hover,
+  [data-theme="twitter-blue"].dark .standard-card:hover {
+    background: hsl(225, 11%, 12%);
+    border-color: hsl(203, 89%, 53%, 0.3);
+  }
+
+  .dark [data-theme="twitter-blue"] .metric-card,
+  [data-theme="twitter-blue"].dark .metric-card {
+    background: hsl(225, 11%, 10%);
+    border: 1px solid hsl(210, 4%, 15%);
+  }
+
+  .dark [data-theme="twitter-blue"] .standard-card-cyan,
+  .dark [data-theme="twitter-blue"] .standard-card-purple,
+  .dark [data-theme="twitter-blue"] .standard-card-green,
+  .dark [data-theme="twitter-blue"] .standard-card-orange,
+  [data-theme="twitter-blue"].dark .standard-card-cyan,
+  [data-theme="twitter-blue"].dark .standard-card-purple,
+  [data-theme="twitter-blue"].dark .standard-card-green,
+  [data-theme="twitter-blue"].dark .standard-card-orange {
+    background: hsl(225, 11%, 10%);
+    border: 1px solid hsl(203, 89%, 53%, 0.2) !important;
+    box-shadow: 0 0 20px hsl(203, 89%, 53%, 0.1) !important;
+  }
+
+  /* Minimal Neutral theme specific cards - Light Mode */
+  [data-theme="minimal-neutral"] .glass-card,
+  [data-theme="minimal-neutral"] .standard-card {
+    @apply rounded-xl;
+    background: hsl(0, 0%, 100%);
+    border: 1px solid hsl(0, 0%, 90%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  [data-theme="minimal-neutral"] .glass-card:hover,
+  [data-theme="minimal-neutral"] .standard-card:hover {
+    background: hsl(0, 0%, 98%);
+    border-color: hsl(0, 0%, 80%);
+  }
+
+  [data-theme="minimal-neutral"] .metric-card {
+    @apply rounded-lg;
+    background: hsl(0, 0%, 100%);
+    border: 1px solid hsl(0, 0%, 90%);
+  }
+
+  [data-theme="minimal-neutral"] .standard-card-cyan,
+  [data-theme="minimal-neutral"] .standard-card-purple,
+  [data-theme="minimal-neutral"] .standard-card-green,
+  [data-theme="minimal-neutral"] .standard-card-orange {
+    background: hsl(0, 0%, 100%);
+    border: 1px solid hsl(216, 93%, 60%, 0.2) !important;
+    box-shadow: 0 0 20px hsl(216, 93%, 60%, 0.05) !important;
+  }
+
+  /* Minimal Neutral theme specific cards - Dark Mode */
+  .dark [data-theme="minimal-neutral"] .glass-card,
+  .dark [data-theme="minimal-neutral"] .standard-card,
+  [data-theme="minimal-neutral"].dark .glass-card,
+  [data-theme="minimal-neutral"].dark .standard-card {
+    background: hsl(0, 0%, 8%);
+    border: 1px solid hsl(0, 0%, 15%);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  .dark [data-theme="minimal-neutral"] .glass-card:hover,
+  .dark [data-theme="minimal-neutral"] .standard-card:hover,
+  [data-theme="minimal-neutral"].dark .glass-card:hover,
+  [data-theme="minimal-neutral"].dark .standard-card:hover {
+    background: hsl(0, 0%, 10%);
+    border-color: hsl(0, 0%, 20%);
+  }
+
+  .dark [data-theme="minimal-neutral"] .metric-card,
+  [data-theme="minimal-neutral"].dark .metric-card {
+    background: hsl(0, 0%, 8%);
+    border: 1px solid hsl(0, 0%, 15%);
+  }
+
+  .dark [data-theme="minimal-neutral"] .standard-card-cyan,
+  .dark [data-theme="minimal-neutral"] .standard-card-purple,
+  .dark [data-theme="minimal-neutral"] .standard-card-green,
+  .dark [data-theme="minimal-neutral"] .standard-card-orange,
+  [data-theme="minimal-neutral"].dark .standard-card-cyan,
+  [data-theme="minimal-neutral"].dark .standard-card-purple,
+  [data-theme="minimal-neutral"].dark .standard-card-green,
+  [data-theme="minimal-neutral"].dark .standard-card-orange {
+    background: hsl(0, 0%, 8%);
+    border: 1px solid hsl(216, 93%, 60%, 0.2) !important;
+    box-shadow: 0 0 20px hsl(216, 93%, 60%, 0.1) !important;
+  }
+
+  /* Purple Modern theme specific cards - Light Mode */
+  [data-theme="purple-modern"] .glass-card,
+  [data-theme="purple-modern"] .standard-card {
+    @apply rounded-2xl;
+    background: hsl(0, 0%, 99%);
+    border: 1px solid hsl(240, 6%, 92%);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  [data-theme="purple-modern"] .glass-card:hover,
+  [data-theme="purple-modern"] .standard-card:hover {
+    background: hsl(0, 0%, 98%);
+    border-color: hsl(262, 100%, 60%, 0.3);
+  }
+
+  [data-theme="purple-modern"] .metric-card {
+    @apply rounded-xl;
+    background: hsl(0, 0%, 99%);
+    border: 1px solid hsl(240, 6%, 92%);
+  }
+
+  [data-theme="purple-modern"] .standard-card-cyan,
+  [data-theme="purple-modern"] .standard-card-purple,
+  [data-theme="purple-modern"] .standard-card-green,
+  [data-theme="purple-modern"] .standard-card-orange {
+    background: hsl(0, 0%, 99%);
+    border: 1px solid hsl(262, 100%, 60%, 0.2) !important;
+    box-shadow: 0 0 20px hsl(262, 100%, 60%, 0.08) !important;
+  }
+
+  /* Purple Modern theme specific cards - Dark Mode */
+  .dark [data-theme="purple-modern"] .glass-card,
+  .dark [data-theme="purple-modern"] .standard-card,
+  [data-theme="purple-modern"].dark .glass-card,
+  [data-theme="purple-modern"].dark .standard-card {
+    background: hsl(228, 8%, 14%);
+    border: 1px solid hsl(220, 7%, 22%);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  .dark [data-theme="purple-modern"] .glass-card:hover,
+  .dark [data-theme="purple-modern"] .standard-card:hover,
+  [data-theme="purple-modern"].dark .glass-card:hover,
+  [data-theme="purple-modern"].dark .standard-card:hover {
+    background: hsl(228, 8%, 16%);
+    border-color: hsl(262, 100%, 68%, 0.3);
+  }
+
+  .dark [data-theme="purple-modern"] .metric-card,
+  [data-theme="purple-modern"].dark .metric-card {
+    background: hsl(228, 8%, 14%);
+    border: 1px solid hsl(220, 7%, 22%);
+  }
+
+  .dark [data-theme="purple-modern"] .standard-card-cyan,
+  .dark [data-theme="purple-modern"] .standard-card-purple,
+  .dark [data-theme="purple-modern"] .standard-card-green,
+  .dark [data-theme="purple-modern"] .standard-card-orange,
+  [data-theme="purple-modern"].dark .standard-card-cyan,
+  [data-theme="purple-modern"].dark .standard-card-purple,
+  [data-theme="purple-modern"].dark .standard-card-green,
+  [data-theme="purple-modern"].dark .standard-card-orange {
+    background: hsl(228, 8%, 14%);
+    border: 1px solid hsl(262, 100%, 68%, 0.2) !important;
+    box-shadow: 0 0 20px hsl(262, 100%, 68%, 0.1) !important;
+  }
+
+  /* Orange Bold theme specific cards - Light Mode */
+  [data-theme="orange-bold"] .glass-card,
+  [data-theme="orange-bold"] .standard-card {
+    @apply rounded-md;
+    background: hsl(0, 0%, 100%);
+    border: 1px solid hsl(15, 35%, 9%, 0.1);
+    box-shadow: 0px 4px 37px 0px rgba(0, 0, 0, 0.1);
+  }
+
+  [data-theme="orange-bold"] .glass-card:hover,
+  [data-theme="orange-bold"] .standard-card:hover {
+    background: hsl(0, 0%, 99%);
+    border-color: hsl(20, 100%, 50%, 0.3);
+  }
+
+  [data-theme="orange-bold"] .metric-card {
+    @apply rounded-md;
+    background: hsl(0, 0%, 100%);
+    border: 1px solid hsl(15, 35%, 9%, 0.1);
+  }
+
+  [data-theme="orange-bold"] .standard-card-cyan,
+  [data-theme="orange-bold"] .standard-card-purple,
+  [data-theme="orange-bold"] .standard-card-green,
+  [data-theme="orange-bold"] .standard-card-orange {
+    background: hsl(0, 0%, 100%);
+    border: 1px solid hsl(20, 100%, 50%, 0.2) !important;
+    box-shadow: 0px 4px 37px 0px rgba(255, 86, 0, 0.1) !important;
+  }
+
+  /* Orange Bold theme specific cards - Dark Mode */
+  .dark [data-theme="orange-bold"] .glass-card,
+  .dark [data-theme="orange-bold"] .standard-card,
+  [data-theme="orange-bold"].dark .glass-card,
+  [data-theme="orange-bold"].dark .standard-card {
+    background: hsl(220, 54%, 7%);
+    border: 1px solid hsl(0, 0%, 100%, 0.2);
+    box-shadow: 0px 4px 37px 0px rgba(0, 0, 0, 0.3);
+  }
+
+  .dark [data-theme="orange-bold"] .glass-card:hover,
+  .dark [data-theme="orange-bold"] .standard-card:hover,
+  [data-theme="orange-bold"].dark .glass-card:hover,
+  [data-theme="orange-bold"].dark .standard-card:hover {
+    background: hsl(220, 54%, 9%);
+    border-color: hsl(20, 100%, 50%, 0.3);
+  }
+
+  .dark [data-theme="orange-bold"] .metric-card,
+  [data-theme="orange-bold"].dark .metric-card {
+    background: hsl(220, 54%, 7%);
+    border: 1px solid hsl(0, 0%, 100%, 0.2);
+  }
+
+  .dark [data-theme="orange-bold"] .standard-card-cyan,
+  .dark [data-theme="orange-bold"] .standard-card-purple,
+  .dark [data-theme="orange-bold"] .standard-card-green,
+  .dark [data-theme="orange-bold"] .standard-card-orange,
+  [data-theme="orange-bold"].dark .standard-card-cyan,
+  [data-theme="orange-bold"].dark .standard-card-purple,
+  [data-theme="orange-bold"].dark .standard-card-green,
+  [data-theme="orange-bold"].dark .standard-card-orange {
+    background: hsl(220, 54%, 7%);
+    border: 1px solid hsl(20, 100%, 50%, 0.2) !important;
+    box-shadow: 0px 4px 37px 0px rgba(255, 86, 0, 0.1) !important;
+  }
+  
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-zinc-900;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-700 rounded-full hover:bg-zinc-600;
+  }
+}
